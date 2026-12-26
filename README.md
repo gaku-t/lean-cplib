@@ -28,6 +28,9 @@ lean-cplib/
 │  ├─ DataStructure/Heap/
 │  │  ├─ Basic.lean          ← 優先度付きキュー。スニペット `heap`
 │  │  └─ Lemmas.lean         ← 性質の証明と計算例
+│  ├─ DataStructure/Deque/
+│  │  ├─ Basic.lean          ← 両端キュー。スニペット `deque`
+│  │  └─ Lemmas.lean         ← 性質の証明と計算例
 │  ├─ Graph/Search/
 │  │  ├─ Basic.lean          ← 隣接リスト・BFS・DFS。スニペット `graph`
 │  │  └─ Lemmas.lean         ← 性質の証明と計算例
@@ -84,6 +87,7 @@ lean-cplib/
 ├─ verify/ABC186E.lean       ← ABC186 E（Throne）の解答（拡張ユークリッド）
 ├─ verify/ARC084A.lean       ← ABC077 C / ARC084 A（Snuke Festival）の解答（二分探索）
 ├─ verify/ABC141D.lean       ← ABC141 D（Powerful Discount Tickets）の解答（優先度付きキュー）
+├─ verify/ABC247D.lean       ← ABC247 D（Cylinder）の解答（両端キュー）
 ├─ verify/ABC340D.lean       ← ABC340 D（Super Takahashi Bros.）の解答（ダイクストラ法）
 ├─ verify/ABC007C.lean       ← ABC007 C（幅優先探索）の解答（BFS）
 ├─ verify/ABC138D.lean       ← ABC138 D（Ki）の解答（DFS）
@@ -103,7 +107,7 @@ lean-cplib/
 - **Basic.lean（実装）:** mathlib を import しない。依存は `import Cplib.…` で書く。
   生成時に import 行は外され、依存先が先に並ぶ。
   `Idiom/Core` と、なるべく `DataStructure` も Lean 本体だけで書く
-  （Batteries のないジャッジでも貼れるように）。Batteries を前提にするものは `Idiom/AtCoder` へ。
+  （Batteries のないジャッジでも貼れるように）。提出ファイルの先頭は `import Std`。
 - **スニペットにする印:** ファイルのどこかに `-- @snippet <prefix>: <説明>` の行を置く。
   `-- @cursor` の行は、スニペット展開後のカーソル位置になる。
 - **モジュールの説明 `/-! … -/`** は生成時に省かれる（提出物を短くするため）。`/-- … -/` は残る。
@@ -114,7 +118,7 @@ lean-cplib/
 ```sh
 chmod +x scripts/gen-snippets scripts/bundle   # 1回だけ
 scripts/gen-snippets                           # dist/ に出力
-scripts/gen-snippets --ref v0.1.0 --out-dir ../atcoder-lean/.vscode
+scripts/gen-snippets --ref v0.2.0 --out-dir ../atcoder-lean/.vscode
 ```
 
 - 各スニペットは、依存先も含めた部品ごとに先頭へ

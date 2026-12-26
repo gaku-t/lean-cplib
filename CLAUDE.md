@@ -17,6 +17,6 @@
 書き方の決まりは README.md の「書くときの決まり」。
 
 - ビルドと証明の確認: `lake build`
-- 解答での確認: `lake build verify_practice2_a verify_practice2_b verify_practice2_j verify_practice2_k verify_abc128_c verify_abc156_d verify_abc156_d_choosebig verify_abc167_e verify_abc169_d verify_abc180_c verify_abc186_e verify_arc084_a verify_abc141_d verify_abc340_d verify_abc007_3 verify_abc138_d verify_abc150_c verify_abc084_d verify_abc106_d verify_abc036_c`（問題ごと）
+- 解答での確認: `lake build verify_practice2_a verify_practice2_b verify_practice2_j verify_practice2_k verify_abc128_c verify_abc156_d verify_abc156_d_choosebig verify_abc167_e verify_abc169_d verify_abc180_c verify_abc186_e verify_arc084_a verify_abc141_d verify_abc340_d verify_abc007_3 verify_abc138_d verify_abc150_c verify_abc084_d verify_abc106_d verify_abc036_c verify_abc247_d`（問題ごと）
 - 部品を足すとき: `Basic.lean`（`-- @snippet` を付ける）、`Lemmas.lean`、`verify/` の解答、`Cplib.lean` の import、`lakefile.toml` の verify を揃える
 - スニペット生成: `scripts/gen-snippets [--ref <tag>]`、提出用1ファイル: `scripts/bundle <file>`

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Cplib/ から dist/cplib.code-snippets と dist/atcoder-template.lean を作る。
-# 例: scripts/gen-snippets --ref v0.1.0
+# 例: scripts/gen-snippets --ref v0.2.0
 #     scripts/gen-snippets --out-dir ../atcoder-lean/.vscode
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)

@@ -95,3 +95,7 @@ root = "verify.ABC106D"
 [[lean_exe]]
 name = "verify_abc036_c"
 root = "verify.ABC036C"
+
+[[lean_exe]]
+name = "verify_abc247_d"
+root = "verify.ABC247D"

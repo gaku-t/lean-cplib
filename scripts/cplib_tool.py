@@ -7,8 +7,8 @@
 ライブラリ側の決まり:
 - スニペットにするファイルは `-- @snippet <prefix>: <説明>` の行を持つ
 - 依存はふつうに `import Cplib.…` で書く（生成時に依存先を先に並べる）
-- `import Batteries` などライブラリ外の import は本体から外す
-  （提出ファイルの先頭の `import Batteries` を前提にする）
+- `import Std` などライブラリ外の import は本体から外す
+  （提出ファイルの先頭の `import Std` を前提にする。Batteries は起動が遅くメモリも使うので足さない）
 - `import Mathlib…` はスニペット元では禁止（Lemmas.lean だけで使う）
 - `-- @cursor` の行はスニペット展開後のカーソル位置になる
 """
@@ -140,7 +140,7 @@ def cmd_snippets(args):
         }
         if mod.prefix == "main":
             body = re.sub(r"[ \t]*" + CURSOR_MARK + r"\n", "", text)
-            template = "import Batteries\n\n" + body
+            template = "import Std\n\n" + body
     path = out_dir / "cplib.code-snippets"
     path.write_text(json.dumps(snippets, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("書き出し: %s（%d 個）" % (path, len(snippets)))
@@ -164,8 +164,8 @@ def cmd_bundle(args):
     for i in [i for i in imports if i not in local] + [e for m in mods for e in m.external_imports]:
         if i not in external:
             external.append(i)
-    if "Batteries" not in external and args.batteries:
-        external.insert(0, "Batteries")
+    if "Std" not in external and args.std:
+        external.insert(0, "Std")
     head = "".join("import %s\n" % i for i in external)
     body = re.sub(r"[ \t]*" + CURSOR_MARK + r"\n", "", render(mods, repo, ref))
     out = head + "\n" + body + "\n" + "\n".join(rest).strip("\n") + "\n"
@@ -186,8 +186,8 @@ def main():
     bp = sub.add_parser("bundle", help="提出用の1ファイルにする")
     bp.add_argument("file")
     bp.add_argument("-o", "--output")
-    bp.add_argument("--no-batteries", dest="batteries", action="store_false",
-                    help="先頭に import Batteries を足さない")
+    bp.add_argument("--no-std", dest="std", action="store_false",
+                    help="先頭に import Std を足さない")
     bp.set_defaults(func=cmd_bundle)
     args = ap.parse_args()
     args.func(args)

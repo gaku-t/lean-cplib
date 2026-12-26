@@ -25,6 +25,8 @@ import Cplib.Algorithm.Bisect.Basic
 import Cplib.Algorithm.Bisect.Lemmas
 import Cplib.DataStructure.Heap.Basic
 import Cplib.DataStructure.Heap.Lemmas
+import Cplib.DataStructure.Deque.Basic
+import Cplib.DataStructure.Deque.Lemmas
 import Cplib.Graph.Search.Basic
 import Cplib.Graph.Search.Lemmas
 import Cplib.Graph.Dijkstra.Basic

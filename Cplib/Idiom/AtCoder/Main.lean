@@ -2,8 +2,8 @@ import Cplib.Idiom.Core.Input
 import Cplib.Idiom.Core.Output
 -- @snippet main: AtCoder用の main の雛形（入出力つき）
 /-!
-AtCoder の提出ファイルの骨組み。提出ファイルの先頭には `import Batteries`
-を置く前提（ジャッジには mathlib 経由で Batteries が入っている）。
+AtCoder の提出ファイルの骨組み。提出ファイルの先頭には `import Std`
+を置く前提（Std は Lean に付属。Batteries より起動が速く、メモリも少ない）。
 -/
 open Cplib
 
