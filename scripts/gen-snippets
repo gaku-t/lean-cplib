@@ -1,0 +1,15 @@
+#!/bin/sh
+# Cplib/ から dist/cplib.code-snippets と dist/atcoder-template.lean を作る。
+# 例: scripts/gen-snippets --ref v0.1.0
+#     scripts/gen-snippets --out-dir ../atcoder-lean/.vscode
+set -eu
+here=$(cd "$(dirname "$0")" && pwd)
+# 共通オプション（--repo-url, --ref）はサブコマンドより前に置く
+pre=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --repo-url|--ref) pre="$pre $1 $2"; shift 2 ;;
+    *) break ;;
+  esac
+done
+exec python3 "$here/cplib_tool.py" $pre snippets "$@"

@@ -1,0 +1,6 @@
+#!/bin/sh
+# import Cplib.… を展開して提出用の1ファイルを作る。
+# 例: scripts/bundle verify/Practice2A.lean -o /tmp/submit.lean
+set -eu
+here=$(cd "$(dirname "$0")" && pwd)
+exec python3 "$here/cplib_tool.py" bundle "$@"

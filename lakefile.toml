@@ -1,0 +1,97 @@
+name = "cplib"
+version = "0.1.0"
+defaultTargets = ["Cplib"]
+
+# AtCoder のジャッジ（2025-10 言語アップデート, Lean v4.22.0）と同じ版に揃える。
+# mathlib は Lemmas.lean（証明）用。Batteries は mathlib 経由で入るが、
+# ジャッジ（atcoder-lean）の Batteries は lean-regex 経由で決まる別の版になる。
+# なので Basic.lean は Lean 本体だけで書く（README の「メモ」参照）。
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.22.0"
+
+[[lean_lib]]
+name = "Cplib"
+globs = ["Cplib.+"]
+
+# verify/ の解答。lake build verify_practice2_b のようにビルドする。
+[[lean_exe]]
+name = "verify_abc156_d"
+root = "verify.ABC156D"
+
+[[lean_exe]]
+name = "verify_abc156_d_choosebig"
+root = "verify.ABC156DChooseBig"
+
+[[lean_exe]]
+name = "verify_abc167_e"
+root = "verify.ABC167E"
+
+[[lean_exe]]
+name = "verify_practice2_a"
+root = "verify.Practice2A"
+
+[[lean_exe]]
+name = "verify_practice2_b"
+root = "verify.Practice2B"
+
+[[lean_exe]]
+name = "verify_practice2_j"
+root = "verify.Practice2J"
+
+[[lean_exe]]
+name = "verify_practice2_k"
+root = "verify.Practice2K"
+
+[[lean_exe]]
+name = "verify_abc128_c"
+root = "verify.ABC128C"
+
+[[lean_exe]]
+name = "verify_abc169_d"
+root = "verify.ABC169D"
+
+[[lean_exe]]
+name = "verify_abc180_c"
+root = "verify.ABC180C"
+
+[[lean_exe]]
+name = "verify_abc186_e"
+root = "verify.ABC186E"
+
+[[lean_exe]]
+name = "verify_arc084_a"
+root = "verify.ARC084A"
+
+[[lean_exe]]
+name = "verify_abc141_d"
+root = "verify.ABC141D"
+
+[[lean_exe]]
+name = "verify_abc340_d"
+root = "verify.ABC340D"
+
+[[lean_exe]]
+name = "verify_abc007_3"
+root = "verify.ABC007C"
+
+[[lean_exe]]
+name = "verify_abc138_d"
+root = "verify.ABC138D"
+
+[[lean_exe]]
+name = "verify_abc150_c"
+root = "verify.ABC150C"
+
+[[lean_exe]]
+name = "verify_abc084_d"
+root = "verify.ABC084D"
+
+[[lean_exe]]
+name = "verify_abc106_d"
+root = "verify.ABC106D"
+
+[[lean_exe]]
+name = "verify_abc036_c"
+root = "verify.ABC036C"
