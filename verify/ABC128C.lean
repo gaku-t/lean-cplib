@@ -20,7 +20,7 @@ def main : IO Unit := do
     bulbs := bulbs.push (← sc.nats k)
   let ps ← sc.nats m
   let mut ans := 0
-  for on in powerset (List.range n) do
+  for on in powerset (Array.range n) do
     let ok := (bulbs.zip ps).all fun (ss, p) =>
       (ss.filter fun s => on.contains (s - 1)).size % 2 == p
     if ok then ans := ans + 1

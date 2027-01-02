@@ -118,7 +118,7 @@ lean-cplib/
 ```sh
 chmod +x scripts/gen-snippets scripts/bundle   # 1回だけ
 scripts/gen-snippets                           # dist/ に出力
-scripts/gen-snippets --ref v0.2.0 --out-dir ../atcoder-lean/.vscode
+scripts/gen-snippets --ref v0.3.0 --out-dir ../atcoder-lean/.vscode
 ```
 
 - 各スニペットは、依存先も含めた部品ごとに先頭へ
@@ -132,8 +132,8 @@ scripts/gen-snippets --ref v0.2.0 --out-dir ../atcoder-lean/.vscode
 ## 公開の流れ（案）
 
 1. 部品を足して `lake build` と verify が通ることを確かめる
-2. タグを付けて GitHub に push する（例: v0.2.0）
-3. `scripts/gen-snippets --ref v0.2.0` でスニペットを作り直す
+2. タグを付けて GitHub に push する（例: v0.3.0）
+3. `scripts/gen-snippets --ref v0.3.0` でスニペットを作り直す
    （タグを固定した URL にしておくと、提出コードと公開版が必ず一致する）
 
 ## 動作確認（verify）

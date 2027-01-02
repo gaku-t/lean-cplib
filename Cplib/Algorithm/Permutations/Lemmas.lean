@@ -17,47 +17,51 @@ theorem perm_of_mem_selects {xs : List α} {p : α × List α} (h : p ∈ select
     · exact List.Perm.refl _
     · exact (List.Perm.swap x q.1 q.2).trans ((ih hq).cons x)
 
-/-- permutations に並ぶのは、元のリストの並べ替えだけ。 -/
-theorem perm_of_mem_permutations {xs s : List α} (h : s ∈ permutations xs) : s.Perm xs := by
-  have key : ∀ (k : Nat) (xs s : List α), xs.length = k → s ∈ permutationsK k xs → s.Perm xs := by
-    intro k
-    induction k with
-    | zero =>
-      intro xs s hk hs
-      simp [permutationsK] at hs
-      simp [hs, List.eq_nil_of_length_eq_zero hk]
-    | succ k ih =>
-      intro xs s hk hs
-      simp only [permutationsK, List.mem_flatMap, List.mem_map] at hs
-      obtain ⟨p, hp, t, ht, rfl⟩ := hs
-      have hperm := perm_of_mem_selects hp
-      have hlen := hperm.length_eq
-      simp only [List.length_cons] at hlen
-      exact ((ih p.2 t (by omega) ht).cons p.1).trans hperm
-  exact key _ xs s rfl h
+/-- permutationsKList で全部の要素を選ぶと、並ぶのは元のリストの並べ替えだけ。 -/
+theorem perm_of_mem_permutationsKList {k : Nat} {xs s : List α} (hk : xs.length = k)
+    (hs : s ∈ permutationsKList k xs) : s.Perm xs := by
+  induction k generalizing xs s with
+  | zero =>
+    simp [permutationsKList] at hs
+    simp [hs, List.eq_nil_of_length_eq_zero hk]
+  | succ k ih =>
+    simp only [permutationsKList, List.mem_flatMap, List.mem_map] at hs
+    obtain ⟨p, hp, t, ht, rfl⟩ := hs
+    have hperm := perm_of_mem_selects hp
+    have hlen := hperm.length_eq
+    simp only [List.length_cons] at hlen
+    exact ((ih (by omega) ht).cons p.1).trans hperm
+
+/-- permutations に並ぶのは、元の配列の並べ替えだけ。 -/
+theorem perm_of_mem_permutations {a s : Array α} (h : s ∈ permutations a) :
+    s.toList.Perm a.toList := by
+  simp only [permutations, permutationsK, Array.mem_toArray, List.mem_map] at h
+  obtain ⟨t, ht, rfl⟩ := h
+  exact perm_of_mem_permutationsKList (by simp) ht
 
 end Cplib
 
 namespace Cplib.PermutationsCheck
 
-#guard permutations [1, 2, 3] ==
-  [[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]
-#guard permutationsK 2 [1, 2, 3] == [[1, 2], [1, 3], [2, 1], [2, 3], [3, 1], [3, 2]]
-#guard (permutations (List.range 7)).length == 5040
+#guard permutations #[1, 2, 3] ==
+  #[#[1, 2, 3], #[1, 3, 2], #[2, 1, 3], #[2, 3, 1], #[3, 1, 2], #[3, 2, 1]]
+#guard permutationsK 2 #[1, 2, 3] == #[#[1, 2], #[1, 3], #[2, 1], #[2, 3], #[3, 1], #[3, 2]]
+#guard permutations (#[] : Array Nat) == #[#[]]
+#guard (permutations (Array.range 7)).size == 5040
 
 /-- 昇順から nextPermutation で進めた並びの一覧。 -/
-def iter (a : Array Nat) : List (List Nat) := Id.run do
+def iter (a : Array Nat) : Array (Array Nat) := Id.run do
   let mut cur := some a
   let mut out := #[]
   for _ in [0:1000] do
     let some p := cur | break
-    out := out.push p.toList
+    out := out.push p
     cur := nextPermutation p
-  return out.toList
+  return out
 
 -- nextPermutation で進めた結果は、permutations と一致（n ≤ 5）。同じ値があれば重複が除かれる。
-#guard (List.range 6).all fun n => iter (Array.range n) == permutations (List.range n)
+#guard (List.range 6).all fun n => iter (Array.range n) == permutations (Array.range n)
 #guard iter #[1, 1, 2, 2] ==
-  [[1, 1, 2, 2], [1, 2, 1, 2], [1, 2, 2, 1], [2, 1, 1, 2], [2, 1, 2, 1], [2, 2, 1, 1]]
+  #[#[1, 1, 2, 2], #[1, 2, 1, 2], #[1, 2, 2, 1], #[2, 1, 1, 2], #[2, 1, 2, 1], #[2, 2, 1, 1]]
 
 end Cplib.PermutationsCheck

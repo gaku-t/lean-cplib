@@ -13,9 +13,9 @@ open Cplib
 def main : IO Unit := do
   let sc ← Scanner.ofStdin
   let n ← sc.nat
-  let p := (← sc.nats n).toList
-  let q := (← sc.nats n).toList
-  let ps := permutations ((List.range n).map (· + 1))
+  let p ← sc.nats n
+  let q ← sc.nats n
+  let ps := permutations ((Array.range n).map (· + 1))
   let a : Int := ps.idxOf p
   let b : Int := ps.idxOf q
   IO.println (a - b).natAbs
